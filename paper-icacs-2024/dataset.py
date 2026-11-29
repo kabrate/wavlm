@@ -1,6 +1,5 @@
-from torch.utils.data import Dataset, DataLoader
+from torch.utils.data import Dataset
 import torch
-import glob
 import os
 import numpy as np
 import soundfile as sf
@@ -43,5 +42,3 @@ def collate_fn(batch):
 
 
 
-# traindata=ASVspoof2019Dataset('./data/ASVspoof2019/LA/ASVspoof2019_LA_train/flac/','./data/ASVspoof2019/LA/ASVspoof2019_LA_cm_protocols/ASVspoof2019.LA.cm.train.trn.txt')
-# t=1

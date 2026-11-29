@@ -2,28 +2,34 @@
 
 Research scripts associated with *A lightweight end-to-end anti-spoofing voice model based on WavLM* (ICACS 2024).
 
-The paper-related research snapshot is in [`paper-icacs-2024/`](paper-icacs-2024/). Earlier repository files are retained at the root.
+## Paper code
 
-## Setup
+The main implementation is in [paper-icacs-2024/](paper-icacs-2024/).
+
+| File | Purpose |
+| --- | --- |
+| model.py | Classifier and attention pooling |
+| dataset.py | ASVspoof 2019 LA data loading |
+| train.py | Training |
+| evaluate.py | Evaluation, optional fixed-length input and score export |
+| metrics.py | EER utility |
+| requirements.txt | Python dependencies |
 
 ```bash
 cd paper-icacs-2024
 pip install -r requirements.txt
+python train.py
+python evaluate.py --checkpoint ./models/wavlm-custom-5
+# Optional six-second input variant
+python evaluate.py --checkpoint ./models/wavlm-custom-5 --fixed-seconds 6
 ```
 
-Obtain ASVspoof 2019 LA from its official source under its dataset terms. Place its audio and protocol directories under `data/ASVspoof2019/LA/` relative to the working directory, or edit `asv2019_path`. The feature extractor uses `microsoft/wavlm-base` from Hugging Face. Model checkpoints and datasets are not bundled.
+Obtain ASVspoof 2019 LA from its official provider under its dataset terms. Place audio and protocols under `data/ASVspoof2019/LA/` or configure the paths. Checkpoint architecture and dependency versions must match the experiment. Weights and datasets are not included.
 
-## Scripts
+Evaluation now shares a single script, using bona fide-oriented logit differences and class-normalized ROC-based EER. For published comparisons use the official challenge metrics. No end-to-end reproduction has been validated.
 
-- `train.py`: model training with Hugging Face Trainer.
-- `custom3.py`: model implementation and pooling.
-- `dataset1.py`: audio loading and batching.
-- `eval.py`, `eval-new.py`: experimental evaluation variants.
-- `eer1.py`: legacy EER utility.
-
-Example entry point: `python train.py`. For evaluation, configure the checkpoint and protocol paths in the evaluation script before running `python eval.py`. The snapshot preserves experimental model and evaluation logic; the checkpoint architecture and library versions require validation. Legacy EER variants are not authoritative (including integer versus string label handling in `eer1.py` and class normalization in `eer_numpy`); use official ASVspoof evaluation tools to report comparable metrics. This is not a verified end-to-end reproduction of the paper.
+The [legacy/](legacy/) directory preserves distinct earlier WavLM-Large and feature-extraction experiments. These prototypes are not part of the main workflow and are not validated.
 
 ## Citation
 
 J. Fu et al., “A lightweight end-to-end anti-spoofing voice model based on WavLM,” Proceedings of the 8th International Conference on Algorithms, Computing and Systems (ICACS), 2024.
-

@@ -1,11 +1,11 @@
-from transformers import Wav2Vec2FeatureExtractor, WavLMForXVector, WavLMModel,Wav2Vec2ForSequenceClassification, Wav2Vec2Processor
+from transformers import Wav2Vec2FeatureExtractor
 from transformers import TrainingArguments
 from transformers import Trainer
-from dataset1 import ASVspoof2019Dataset,collate_fn
+from dataset import ASVspoof2019Dataset,collate_fn
 #from dataset_uniform import ASVspoof2019Dataset,collate_fn
 from transformers import EarlyStoppingCallback
 import os
-from custom3 import CustomWav2Vec2ForSequenceClassification
+from model import CustomWav2Vec2ForSequenceClassification
 #from transformers import DataCollatorWithPadding
 
 asv2019_path='./data/ASVspoof2019/LA/'

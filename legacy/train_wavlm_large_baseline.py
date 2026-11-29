@@ -1,11 +1,11 @@
 from transformers import Wav2Vec2FeatureExtractor, WavLMForXVector, WavLMModel,Wav2Vec2ForSequenceClassification, Wav2Vec2Processor
 from transformers import TrainingArguments
 from transformers import Trainer
-from dataset1 import ASVspoof2019Dataset,collate_fn
+from wavlm_large_dataset import ASVspoof2019Dataset,collate_fn
 import os
 #from transformers import DataCollatorWithPadding
 
-asv2019_path='/home/jupyter-fjc/LA/'
+asv2019_path='./data/ASVspoof2019/LA/'
 
 processor =Wav2Vec2FeatureExtractor.from_pretrained('microsoft/wavlm-large')
 model = Wav2Vec2ForSequenceClassification.from_pretrained('microsoft/wavlm-large')
